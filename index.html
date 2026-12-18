@@ -1,0 +1,845 @@
+<!doctype html>
+<html>
+    <head>
+        <meta charset="utf8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+        <style>
+            :root {
+                color-scheme: light;
+                box-sizing: border-box;
+                padding-top: env(safe-area-inset-top, 0px);
+                padding-bottom: env(safe-area-inset-bottom, 0px);
+            }
+            html {
+                scroll-padding-top: env(safe-area-inset-top, 0px);
+            }
+            body {
+                margin: 0;
+                padding: 0;
+                font:
+                    14px -apple-system,
+                    BlinkMacSystemFont,
+                    sans-serif;
+                background: #fff;
+                color: #000;
+            }
+            img {
+                max-width: 100%;
+            }
+            [hidden]:not([hidden="until-found" i]) {
+                display: none !important;
+            }
+        </style>
+    </head>
+    <body>
+        <title>Portfólio Marina Mariana</title>
+        <meta
+            name="claude:search"
+            content="Portfólio pessoal bilíngue (português e inglês) de Marina Mariana, estudante de Engenharia de Software e embaixadora estudantil do Google. Página única em estilo cartoon com projetos em Python, Terraform e dados, experiência, espaços para foto e contatos. Também conhecida como página pessoal de desenvolvedora júnior."
+        />
+        <meta name="claude:viewport-fit-sides" content="cover" />
+        <link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Bangers&family=Baloo+2:wght@500;700;800&display=swap"
+        />
+        <style>
+            /* Layout: página única em faixas coloridas, cartões com contorno grosso e sombra dura, estilo desenho animado */
+            :root {
+                --paper: #fff4d6;
+                --ink: #1b1b2f;
+                --pink: #ff6fa5;
+                --sun: #ffd23f;
+                --sky: #4cc9f0;
+                --mint: #7ae582;
+                --violet: #b28dff;
+                --white: #ffffff;
+                --display: "Bangers", "Impact", "Arial Narrow", sans-serif;
+                --body: "Baloo 2", "Trebuchet MS", system-ui, sans-serif;
+                color-scheme: light;
+            }
+            * {
+                box-sizing: border-box;
+            }
+            body {
+                background: var(--paper);
+                color: var(--ink);
+                font-family: var(--body);
+                font-size: 17px;
+                line-height: 1.5;
+                padding-left: max(16px, env(safe-area-inset-left, 0px));
+                padding-right: max(16px, env(safe-area-inset-right, 0px));
+                padding-block: 0;
+            }
+            html[lang="pt"] .en,
+            html[lang="en"] .pt {
+                display: none !important;
+            }
+            .wrap {
+                max-width: 980px;
+                margin: 0 auto;
+            }
+            h1,
+            h2,
+            h3 {
+                font-family: var(--display);
+                font-weight: 400;
+                letter-spacing: 0.04em;
+                text-wrap: balance;
+                margin: 0;
+            }
+            h2 {
+                font-size: clamp(2rem, 6vw, 3rem);
+                line-height: 1.05;
+            }
+            h3 {
+                font-size: 1.5rem;
+            }
+            a {
+                color: inherit;
+            }
+            :focus-visible {
+                outline: 4px solid var(--violet);
+                outline-offset: 3px;
+            }
+
+            .top {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 12px;
+                padding-block: 14px;
+                flex-wrap: wrap;
+            }
+            .logo {
+                font-family: var(--display);
+                font-size: 1.6rem;
+                letter-spacing: 0.05em;
+            }
+            .nav {
+                display: flex;
+                gap: 8px;
+                flex-wrap: wrap;
+                align-items: center;
+            }
+            .nav a {
+                text-decoration: none;
+                font-weight: 700;
+                padding: 4px 12px;
+                border: 3px solid var(--ink);
+                border-radius: 999px;
+                background: var(--white);
+            }
+            .nav a:hover {
+                background: var(--sun);
+            }
+            .lang {
+                font-family: var(--body);
+                font-weight: 800;
+                cursor: pointer;
+                padding: 4px 14px;
+                border: 3px solid var(--ink);
+                border-radius: 999px;
+                background: var(--pink);
+                color: var(--ink);
+                box-shadow: 3px 3px 0 var(--ink);
+            }
+            .lang:active {
+                transform: translate(2px, 2px);
+                box-shadow: 1px 1px 0 var(--ink);
+            }
+
+            .hero {
+                display: grid;
+                grid-template-columns: 1.3fr 1fr;
+                gap: 28px;
+                align-items: center;
+                padding-block: 28px 44px;
+            }
+            .hero > * {
+                min-width: 0;
+            }
+            .bubble {
+                display: inline-block;
+                background: var(--white);
+                border: 3px solid var(--ink);
+                border-radius: 22px;
+                padding: 4px 18px;
+                font-family: var(--display);
+                font-size: 1.5rem;
+                letter-spacing: 0.05em;
+                position: relative;
+                box-shadow: 4px 4px 0 var(--ink);
+            }
+            .bubble::after {
+                content: "";
+                position: absolute;
+                left: 26px;
+                bottom: -14px;
+                width: 20px;
+                height: 20px;
+                background: var(--white);
+                border-right: 3px solid var(--ink);
+                border-bottom: 3px solid var(--ink);
+                transform: rotate(45deg) skew(10deg, 10deg);
+            }
+            h1 {
+                font-size: clamp(3rem, 11vw, 5.6rem);
+                line-height: 0.95;
+                margin: 22px 0 10px;
+                text-shadow: 4px 4px 0 var(--sun);
+            }
+            .tag {
+                font-size: 1.25rem;
+                font-weight: 700;
+                max-width: 30ch;
+                margin: 0 0 16px;
+            }
+            .pills {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+            .pill {
+                border: 3px solid var(--ink);
+                border-radius: 999px;
+                padding: 2px 14px;
+                font-weight: 700;
+                background: var(--mint);
+            }
+            .pill.b {
+                background: var(--sky);
+            }
+            .pill.c {
+                background: var(--sun);
+            }
+
+            .card {
+                background: var(--white);
+                border: 3px solid var(--ink);
+                border-radius: 20px;
+                box-shadow: 7px 7px 0 var(--ink);
+                padding: 20px;
+                min-width: 0;
+            }
+            .photo {
+                position: relative;
+                display: block;
+                aspect-ratio: 4 / 5;
+                max-width: 100%;
+                border: 3px solid var(--ink);
+                border-radius: 24px;
+                background: var(--sky);
+                box-shadow: 7px 7px 0 var(--ink);
+                overflow: hidden;
+                cursor: pointer;
+                transform: rotate(-2deg);
+            }
+            .photo.alt {
+                background: var(--pink);
+                transform: rotate(2deg);
+            }
+            .photo img {
+                position: absolute;
+                inset: 0;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+            .photo .hint {
+                position: absolute;
+                inset: 0;
+                display: grid;
+                place-content: center;
+                text-align: center;
+                padding: 16px;
+                font-family: var(--display);
+                font-size: 1.5rem;
+                letter-spacing: 0.05em;
+                gap: 4px;
+            }
+            .photo .hint small {
+                font-family: var(--body);
+                font-size: 0.9rem;
+                font-weight: 700;
+                letter-spacing: 0;
+            }
+            .photo input {
+                position: absolute;
+                opacity: 0;
+                inset: 0;
+                width: 100%;
+                height: 100%;
+                cursor: pointer;
+            }
+            .photo.has .hint {
+                display: none;
+            }
+
+            .band {
+                padding-block: 44px;
+                margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+                padding-inline: max(16px, env(safe-area-inset-left, 0px));
+                border-top: 4px solid var(--ink);
+            }
+            .band.sun {
+                background: var(--sun);
+            }
+            .band.sky {
+                background: var(--sky);
+            }
+            .band.pink {
+                background: var(--pink);
+            }
+            .band.mint {
+                background: var(--mint);
+            }
+            .band h2 {
+                margin-bottom: 22px;
+            }
+            .band h2 span.mark {
+                display: inline-block;
+                background: var(--white);
+                border: 3px solid var(--ink);
+                border-radius: 12px;
+                padding: 0 12px;
+                transform: rotate(-1.5deg);
+                box-shadow: 4px 4px 0 var(--ink);
+            }
+
+            .grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 24px;
+            }
+            .card h3 {
+                margin-bottom: 6px;
+            }
+            .card p {
+                margin: 0 0 12px;
+            }
+            .chips {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 6px;
+                margin: 0 0 14px;
+                padding: 0;
+                list-style: none;
+            }
+            .chips li {
+                border: 2px solid var(--ink);
+                border-radius: 8px;
+                padding: 0 9px;
+                font-size: 0.85rem;
+                font-weight: 800;
+                background: var(--paper);
+            }
+            .btn {
+                display: inline-block;
+                text-decoration: none;
+                font-weight: 800;
+                padding: 5px 16px;
+                border: 3px solid var(--ink);
+                border-radius: 12px;
+                background: var(--sun);
+                box-shadow: 4px 4px 0 var(--ink);
+            }
+            .btn:hover {
+                background: var(--pink);
+            }
+            .btn:active {
+                transform: translate(2px, 2px);
+                box-shadow: 2px 2px 0 var(--ink);
+            }
+
+            .about {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 24px;
+            }
+            .about > * {
+                min-width: 0;
+            }
+            .skills {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            .skills span {
+                border: 3px solid var(--ink);
+                border-radius: 14px;
+                padding: 2px 14px;
+                font-weight: 800;
+                background: var(--white);
+                box-shadow: 3px 3px 0 var(--ink);
+            }
+            .skills span:nth-child(3n) {
+                background: var(--pink);
+            }
+            .skills span:nth-child(3n + 1) {
+                background: var(--mint);
+            }
+            .skills span:nth-child(3n + 2) {
+                background: var(--sky);
+            }
+
+            .amb {
+                display: grid;
+                grid-template-columns: 260px 1fr;
+                gap: 28px;
+                align-items: center;
+            }
+            .amb > * {
+                min-width: 0;
+            }
+            .job small {
+                font-weight: 800;
+                text-transform: uppercase;
+                letter-spacing: 0.08em;
+            }
+
+            .contact {
+                display: grid;
+                grid-template-columns: 1fr 260px;
+                gap: 28px;
+                align-items: center;
+            }
+            .contact > * {
+                min-width: 0;
+            }
+            .links {
+                display: grid;
+                gap: 14px;
+            }
+            .links a,
+            .links button {
+                display: flex;
+                justify-content: space-between;
+                gap: 10px;
+                align-items: center;
+                font: inherit;
+                font-weight: 800;
+                text-decoration: none;
+                text-align: left;
+                color: var(--ink);
+                background: var(--white);
+                border: 3px solid var(--ink);
+                border-radius: 14px;
+                padding: 8px 16px;
+                box-shadow: 5px 5px 0 var(--ink);
+                cursor: pointer;
+                overflow-wrap: anywhere;
+            }
+            .links a:hover,
+            .links button:hover {
+                background: var(--sun);
+            }
+            .links small {
+                font-weight: 700;
+                opacity: 0.75;
+            }
+            footer {
+                padding-block: 26px 34px;
+                text-align: center;
+                font-weight: 700;
+                border-top: 4px solid var(--ink);
+                margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+                background: var(--ink);
+                color: var(--paper);
+            }
+
+            @media (max-width: 720px) {
+                .hero,
+                .about,
+                .amb,
+                .contact {
+                    grid-template-columns: 1fr;
+                }
+                .photo {
+                    max-width: 260px;
+                    margin-inline: auto;
+                }
+                .contact .photo {
+                    order: -1;
+                }
+            }
+            @media (prefers-reduced-motion: no-preference) {
+                .card,
+                .btn,
+                .lang {
+                    transition: transform 0.15s ease;
+                }
+                .card:hover {
+                    transform: translate(-2px, -2px) rotate(-0.4deg);
+                }
+            }
+        </style>
+
+        <div class="wrap">
+            <header class="top">
+                <span class="logo">Marina M.</span>
+                <nav class="nav" aria-label="Menu">
+                    <a href="#projetos"><span class="pt">Projetos</span><span class="en">Projects</span></a>
+                    <a href="#embaixadora"><span class="pt">Embaixadora</span><span class="en">Ambassador</span></a>
+                    <a href="#contato"><span class="pt">Contato</span><span class="en">Contact</span></a>
+                    <button class="lang" id="lang" type="button" aria-label="Mudar idioma / Switch language">
+                        <span class="pt">EN</span><span class="en">PT</span>
+                    </button>
+                </nav>
+            </header>
+
+            <section class="hero">
+                <div>
+                    <span class="bubble"><span class="pt">Oi, eu sou a</span><span class="en">Hi, I'm</span></span>
+                    <h1>Marina Mariana</h1>
+                    <p class="tag">
+                        <span class="pt"
+                            >Eu ensino IA, automatizo o que é chato e construo o que ainda não existe.</span
+                        >
+                        <span class="en">I teach AI, automate the boring stuff and build what doesn't exist yet.</span>
+                    </p>
+                    <div class="pills">
+                        <span class="pill"
+                            ><span class="pt">Engenharia de Software · Unijorge</span
+                            ><span class="en">Software Engineering · Unijorge</span></span
+                        >
+                        <span class="pill b"
+                            ><span class="pt">Buscando estágio</span
+                            ><span class="en">Looking for an internship</span></span
+                        >
+                        <span class="pill c"
+                            ><span class="pt">Embaixadora Estudantil Google 2026</span
+                            ><span class="en">Google Studant Ambassador 2026</span></span
+                        >
+                    </div>
+                </div>
+                <div class="card" aria-label="Resumo">
+                    <h3><span class="pt">Em poucas palavras</span><span class="en">In a nutshell</span></h3>
+                    <p class="pt">
+                        Estudante do segundo ano de Engenharia de Software, com interesse em DevOps, sistemas, Python,
+                        dados e IA. Aprendo fazendo projetos de verdade.
+                    </p>
+                    <p class="en">
+                        Second-year Software Engineering student interested in DevOps, systems, Python, data and AI. I
+                        learn by building real projects.
+                    </p>
+                    <p class="pt" style="margin: 0">Também escrevo sobre tecnologia no LinkedIn e no Instagram.</p>
+                    <p class="en" style="margin: 0">I also write about tech on LinkedIn and Instagram.</p>
+                </div>
+            </section>
+
+            <section class="band sun" id="sobre">
+                <div class="wrap">
+                    <h2>
+                        <span class="mark"
+                            ><span class="pt">Ferramentas na mochila</span
+                            ><span class="en">Tools in my backpack</span></span
+                        >
+                    </h2>
+                    <div class="about">
+                        <div class="skills" aria-label="Tecnologias">
+                            <span>Python</span><span>JavaScript</span><span>Analise de Dados</span><span>Terraform</span
+                            ><span>Docker</span><span>GitHub Actions</span><span>PostgreSQL</span><span>Git</span
+                            ><span>LimeSurvey</span>
+                        </div>
+                        <div class="card job">
+                            <small><span class="pt">Experiência</span><span class="en">Experience</span></small>
+                            <h3>
+                                <span class="pt">Estágio na Fundação Gregório de Mattos</span
+                                ><span class="en">Internship at Fundação Gregório de Mattos</span>
+                            </h3>
+                            <p class="pt" style="margin: 0">
+                                Desenvolvimento de sistemas web para inscrições em editais, usando LimeSurvey.
+                            </p>
+                            <p class="en" style="margin: 0">
+                                Built web systems for open-call applications using LimeSurvey.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="band" id="projetos" style="background: var(--paper)">
+                <div class="wrap">
+                    <h2>
+                        <span class="mark"><span class="pt">Projetos</span><span class="en">Projects</span></span>
+                    </h2>
+                    <div class="grid">
+                        <article class="card">
+                            <h3>
+                                <span class="pt">Dashboard de dados na nuvem</span
+                                ><span class="en">Cloud data dashboard</span>
+                            </h3>
+                            <p class="pt">
+                                Infraestrutura como código para um dashboard de dados, com banco PostgreSQL no Aiven,
+                                container e deploy automatizado.
+                            </p>
+                            <p class="en">
+                                Infrastructure as code for a data dashboard, with PostgreSQL on Aiven, containers and
+                                automated deploys.
+                            </p>
+                            <ul class="chips">
+                                <li>Terraform</li>
+                                <li>Aiven</li>
+                                <li>PostgreSQL</li>
+                                <li>Docker</li>
+                                <li>Render</li>
+                                <li>GitHub Actions</li>
+                            </ul>
+                            <a class="btn" href="https://github.com/Mary9998/aiven.io" target="_blank" rel="noopener"
+                                >GitHub</a
+                            >
+                        </article>
+                        <article class="card">
+                            <h3>
+                                <span class="pt">Análise de dados FIPE</span><span class="en">FIPE data analysis</span>
+                            </h3>
+                            <p class="pt">Projeto com dados da tabela FIPE, parte do meu estudo de Python e dados.</p>
+                            <p class="en">Project using FIPE vehicle price data, part of my Python and data studies.</p>
+                            <ul class="chips">
+                                <li>Python</li>
+                                <li><span class="pt">Dados</span><span class="en">Data</span></li>
+                            </ul>
+                            <a class="btn" href="https://github.com/Mary9998/fipe" target="_blank" rel="noopener"
+                                >GitHub</a
+                            >
+                        </article>
+                        <article class="card">
+                            <h3><span class="pt">Agente de IA</span><span class="en">AI agent</span></h3>
+                            <p class="pt">
+                                Experimentos com agentes de IA em Python, para automatizar tarefas e aprender como esses
+                                sistemas funcionam.
+                            </p>
+                            <p class="en">
+                                Experiments with AI agents in Python to automate tasks and learn how these systems work.
+                            </p>
+                            <ul class="chips">
+                                <li>Python</li>
+                                <li>IA / AI</li>
+                            </ul>
+                            <a class="btn" href="https://github.com/Mary9998/AgenteIA" target="_blank" rel="noopener"
+                                >GitHub</a
+                            >
+                        </article>
+                        <article class="card">
+                            <h3>
+                                <span class="pt">Organizador de pastas</span><span class="en">Folder organizer</span>
+                            </h3>
+                            <p class="pt">
+                                Automação que arruma arquivos em pastas, para acabar com a bagunça do computador.
+                            </p>
+                            <p class="en">
+                                Automation that sorts files into folders, so your computer stops looking like a storm
+                                hit it.
+                            </p>
+                            <ul class="chips">
+                                <li>Python</li>
+                                <li><span class="pt">Automação</span><span class="en">Automation</span></li>
+                            </ul>
+                            <a
+                                class="btn"
+                                href="https://github.com/Mary9998/organizador_pastas"
+                                target="_blank"
+                                rel="noopener"
+                                >GitHub</a
+                            >
+                        </article>
+                        <article class="card">
+                            <h3><span class="pt">Junção de PDFs</span><span class="en">PDF merger</span></h3>
+                            <p class="pt">Script que junta vários PDFs em um só arquivo.</p>
+                            <p class="en">Script that merges several PDFs into a single file.</p>
+                            <ul class="chips">
+                                <li>Python</li>
+                                <li><span class="pt">Automação</span><span class="en">Automation</span></li>
+                            </ul>
+                            <a
+                                class="btn"
+                                href="https://github.com/Mary9998/Jun-o-de-pdf"
+                                target="_blank"
+                                rel="noopener"
+                                >GitHub</a
+                            >
+                        </article>
+                        <article class="card" style="background: var(--sky)">
+                            <h3><span class="pt">Mais no GitHub</span><span class="en">More on GitHub</span></h3>
+                            <p class="pt">
+                                Estou sempre estudando e criando coisas novas. Os projetos mais recentes aparecem lá
+                                primeiro.
+                            </p>
+                            <p class="en">I'm always learning and building. My newest projects show up there first.</p>
+                            <a class="btn" href="https://github.com/Mary9998" target="_blank" rel="noopener"
+                                >github.com/Mary9998</a
+                            >
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <section class="band pink" id="embaixadora">
+                <div class="wrap">
+                    <h2>
+                        <span class="mark"
+                            ><span class="pt">Embaixadora Estudantil do Google 2026</span
+                            ><span class="en">Google Student Ambassador 2026</span></span
+                        >
+                    </h2>
+                    <div class="amb">
+                        <label class="photo" data-slot="amb">
+                            <span class="hint"
+                                ><span class="pt">Sua foto aqui<small>clique para escolher</small></span
+                                ><span class="en">Your photo here<small>click to choose</small></span></span
+                            >
+                            <img src="marina2.jpeg" alt="Foto / Photo" />
+                        </label>
+                        <div class="card">
+                            <p class="pt">
+                                Como embaixadora, trabalhei como voluntária levando conhecimento de IA, principalmente
+                                sobre o Gemini, para outros estudantes, online e presencialmente.
+                            </p>
+                            <p class="en">
+                                As an ambassador, I volunteer to bring AI knowledge, especially about Gemini, to other
+                                students, both online and in person.
+                            </p>
+                            <p class="pt" style="margin: 0">
+                                Já apresentei uma palestra na faculdade sobre como usar IA nos estudos e em projetos
+                                acadêmicos.
+                            </p>
+                            <p class="en" style="margin: 0">
+                                I've given a talk at my university about using AI for studying and academic projects.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="band mint" id="contato">
+                <div class="wrap">
+                    <h2>
+                        <span class="mark"
+                            ><span class="pt">Vamos conversar?</span><span class="en">Let's talk?</span></span
+                        >
+                    </h2>
+                    <div class="contact">
+                        <div class="links">
+                            <a href="https://www.linkedin.com/in/marinamarianacordeiro/" target="_blank" rel="noopener"
+                                >LinkedIn <small>marinamarianacordeiro</small></a
+                            >
+                            <a href="https://github.com/Mary9998" target="_blank" rel="noopener"
+                                >GitHub <small>Mary9998</small></a
+                            >
+                            <a href="https://www.instagram.com/cordeiromarinaa/" target="_blank" rel="noopener"
+                                >Instagram <small>@cordeiromarinaa</small></a
+                            >
+                            <button type="button" id="copy">
+                                E-mail <small id="mail">cordeiromarina737@gmail.com</small>
+                            </button>
+                            <small id="copied" aria-live="polite" style="font-weight: 800"></small>
+                        </div>
+                        <label class="photo alt" data-slot="me">
+                            <span class="hint"
+                                ><span class="pt">Sua foto aqui<small>clique para escolher</small></span
+                                ><span class="en">Your photo here<small>click to choose</small></span></span
+                            >
+                            <img src="marina1.jpeg" alt="Foto / Photo" />
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <footer>
+                <span class="pt">Feito com café, código e muita curiosidade.</span>
+                <span class="en">Made with coffee, code and lots of curiosity.</span>
+            </footer>
+        </div>
+
+        <script>
+            (function () {
+                var root = document.documentElement;
+                var lang = "pt";
+                try {
+                    lang =
+                        localStorage.getItem("lang") ||
+                        ((navigator.language || "pt").slice(0, 2) === "en" ? "en" : "pt");
+                } catch (e) {}
+                function setLang(l) {
+                    lang = l;
+                    root.setAttribute("lang", l);
+                    try {
+                        localStorage.setItem("lang", l);
+                    } catch (e) {}
+                }
+                setLang(lang);
+                document.getElementById("lang").addEventListener("click", function () {
+                    setLang(lang === "pt" ? "en" : "pt");
+                });
+
+                document.querySelectorAll(".photo").forEach(function (box) {
+                    var slot = box.getAttribute("data-slot");
+                    var input = box.querySelector("input");
+                    function show(src) {
+                        var img = box.querySelector("img");
+                        if (!img) {
+                            img = document.createElement("img");
+                            img.alt = "";
+                            box.appendChild(img);
+                        }
+                        img.src = src;
+                        box.classList.add("has");
+                    }
+                    try {
+                        var saved = localStorage.getItem("photo-" + slot);
+                        if (saved) show(saved);
+                    } catch (e) {}
+                    input.addEventListener("change", function () {
+                        var f = input.files && input.files[0];
+                        if (!f) return;
+                        var r = new FileReader();
+                        r.onload = function () {
+                            var im = new Image();
+                            im.onload = function () {
+                                var s = Math.min(1, 700 / Math.max(im.width, im.height));
+                                var c = document.createElement("canvas");
+                                c.width = Math.round(im.width * s);
+                                c.height = Math.round(im.height * s);
+                                c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+                                var url = c.toDataURL("image/jpeg", 0.85);
+                                show(url);
+                                try {
+                                    localStorage.setItem("photo-" + slot, url);
+                                } catch (e) {}
+                            };
+                            im.src = r.result;
+                        };
+                        r.readAsDataURL(f);
+                    });
+                });
+
+                var copy = document.getElementById("copy"),
+                    note = document.getElementById("copied");
+                copy.addEventListener("click", function () {
+                    var m = document.getElementById("mail").textContent;
+                    function done(ok) {
+                        note.textContent = ok
+                            ? lang === "pt"
+                                ? "E-mail copiado!"
+                                : "Email copied!"
+                            : lang === "pt"
+                              ? "Selecione e copie o e-mail acima."
+                              : "Select and copy the email above.";
+                    }
+                    try {
+                        navigator.clipboard.writeText(m).then(
+                            function () {
+                                done(true);
+                            },
+                            function () {
+                                done(false);
+                            },
+                        );
+                    } catch (e) {
+                        done(false);
+                    }
+                });
+            })();
+        </script>
+    </body>
+</html>
